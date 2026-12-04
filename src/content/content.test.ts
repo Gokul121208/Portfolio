@@ -21,8 +21,8 @@ describe("content", () => {
     expect(getProject("nope")).toBeUndefined();
   });
   test("services", () => {
-    expect(services).toHaveLength(7);
-    expect(whatsappOptions.length).toBe(8);
+    expect(services).toHaveLength(6);
+    expect(whatsappOptions.length).toBe(7);
   });
   test("profile", () => {
     expect(profile.name).toBe("Gokul M");
