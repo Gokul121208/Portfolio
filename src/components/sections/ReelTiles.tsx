@@ -6,6 +6,7 @@ const firstReel = "https://files.gokulm.in/build-with-goku-1-1080p.mp4";
 type Tile = {
   bg: string;
   cls: string;
+  num?: string;
   reel: { src: string; preview: string; poster?: string } | null;
 };
 
@@ -22,6 +23,7 @@ const tiles: Tile[] = [
   {
     bg: "linear-gradient(160deg, var(--accent), transparent 75%)",
     cls: "mt-10 animate-[floaty_9s_ease-in-out_infinite_1s]",
+    num: "03",
     reel: {
       src: "https://files.gokulm.in/Jerry_Trading_Series_Premium_v7.mp4",
       preview: "https://files.gokulm.in/Jerry_Trading_Series_Premium_v7.mp4",
@@ -30,6 +32,7 @@ const tiles: Tile[] = [
   {
     bg: "linear-gradient(160deg, var(--accent-3), transparent 70%)",
     cls: "animate-[floaty_8s_ease-in-out_infinite_2s]",
+    num: "02",
     reel: {
       src: "https://files.gokulm.in/Build%20With%20Goku%202.mp4",
       preview: "/reels/build-with-goku-2.mp4",
@@ -41,8 +44,8 @@ const tiles: Tile[] = [
 function ReelTile({ tile, number }: { tile: (typeof tiles)[number]; number: number }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const player = useRef<HTMLVideoElement>(null);
-  const { bg, cls, reel } = tile;
-  const reelNumber = String(number).padStart(2, "0");
+  const { bg, cls, num, reel } = tile;
+  const reelNumber = num ?? String(number).padStart(2, "0");
   const label = <span className="absolute bottom-2 left-2 font-mono text-[10px] uppercase tracking-widest text-fg/80">Reel {reelNumber}</span>;
   const box = `relative aspect-[9/16] overflow-hidden rounded-2xl border border-line ${cls}`;
 

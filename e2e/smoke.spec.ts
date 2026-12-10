@@ -270,20 +270,20 @@ test("home: each Instagram reel opens its own video", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("loaded", "1"));
   await page.goto("/");
 
-  const secondTile = page.getByRole("button", { name: "Play reel 02 with sound" });
+  const thirdTile = page.getByRole("button", { name: "Play reel 03 with sound" });
   // Wait for the reveal wrapper to settle after hydration before clicking.
-  await expect(secondTile.locator("xpath=../..")).toHaveCSS("opacity", "1");
-  await secondTile.click();
-  const second = page.getByRole("dialog", { name: "Reel 02" });
-  await expect(second.locator("video")).toHaveAttribute("src", "https://files.gokulm.in/Jerry_Trading_Series_Premium_v7.mp4");
-  await second.getByRole("button", { name: "Close video" }).click();
-  await expect(second).toBeHidden();
-
-  await page.getByRole("button", { name: "Play reel 03 with sound" }).click();
+  await expect(thirdTile.locator("xpath=../..")).toHaveCSS("opacity", "1");
+  await thirdTile.click();
   const third = page.getByRole("dialog", { name: "Reel 03" });
-  await expect(third.locator("video")).toHaveAttribute("src", "https://files.gokulm.in/Build%20With%20Goku%202.mp4");
-  await page.keyboard.press("Escape");
+  await expect(third.locator("video")).toHaveAttribute("src", "https://files.gokulm.in/Jerry_Trading_Series_Premium_v7.mp4");
+  await third.getByRole("button", { name: "Close video" }).click();
   await expect(third).toBeHidden();
+
+  await page.getByRole("button", { name: "Play reel 02 with sound" }).click();
+  const second = page.getByRole("dialog", { name: "Reel 02" });
+  await expect(second.locator("video")).toHaveAttribute("src", "https://files.gokulm.in/Build%20With%20Goku%202.mp4");
+  await page.keyboard.press("Escape");
+  await expect(second).toBeHidden();
 
   await page.getByRole("button", { name: "Play reel 01 with sound" }).click();
   const first = page.getByRole("dialog", { name: "Reel 01" });
