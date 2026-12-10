@@ -275,9 +275,15 @@ test("home: each Instagram reel opens its own video", async ({ page }) => {
   await expect(secondTile.locator("xpath=../..")).toHaveCSS("opacity", "1");
   await secondTile.click();
   const second = page.getByRole("dialog", { name: "Reel 02" });
-  await expect(second.locator("video")).toHaveAttribute("src", "https://files.gokulm.in/Build%20With%20Goku%202.mp4");
+  await expect(second.locator("video")).toHaveAttribute("src", "https://files.gokulm.in/Jerry_Trading_Series_Premium_v7.mp4");
   await second.getByRole("button", { name: "Close video" }).click();
   await expect(second).toBeHidden();
+
+  await page.getByRole("button", { name: "Play reel 03 with sound" }).click();
+  const third = page.getByRole("dialog", { name: "Reel 03" });
+  await expect(third.locator("video")).toHaveAttribute("src", "https://files.gokulm.in/Build%20With%20Goku%202.mp4");
+  await page.keyboard.press("Escape");
+  await expect(third).toBeHidden();
 
   await page.getByRole("button", { name: "Play reel 01 with sound" }).click();
   const first = page.getByRole("dialog", { name: "Reel 01" });

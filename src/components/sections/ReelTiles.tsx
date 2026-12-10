@@ -3,7 +3,13 @@ import { useRef } from "react";
 
 const firstReel = "https://files.gokulm.in/build-with-goku-1-1080p.mp4";
 
-const tiles = [
+type Tile = {
+  bg: string;
+  cls: string;
+  reel: { src: string; preview: string; poster?: string } | null;
+};
+
+const tiles: Tile[] = [
   {
     bg: "linear-gradient(160deg, var(--accent-2), transparent 70%)",
     cls: "animate-[floaty_7s_ease-in-out_infinite]",
@@ -17,15 +23,18 @@ const tiles = [
     bg: "linear-gradient(160deg, var(--accent), transparent 75%)",
     cls: "mt-10 animate-[floaty_9s_ease-in-out_infinite_1s]",
     reel: {
-      src: "https://files.gokulm.in/Build%20With%20Goku%202.mp4",
-      preview: "/reels/build-with-goku-2.mp4",
-      poster: "/reels/build-with-goku-2.jpg",
+      src: "https://files.gokulm.in/Jerry_Trading_Series_Premium_v7.mp4",
+      preview: "https://files.gokulm.in/Jerry_Trading_Series_Premium_v7.mp4",
     },
   },
   {
     bg: "linear-gradient(160deg, var(--accent-3), transparent 70%)",
     cls: "animate-[floaty_8s_ease-in-out_infinite_2s]",
-    reel: null,
+    reel: {
+      src: "https://files.gokulm.in/Build%20With%20Goku%202.mp4",
+      preview: "/reels/build-with-goku-2.mp4",
+      poster: "/reels/build-with-goku-2.jpg",
+    },
   },
 ];
 
