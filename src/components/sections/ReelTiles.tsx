@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 
-const firstReel = "https://files.gokulm.in/build-with-goku-1-1080p.mp4";
+const firstReel = "https://files.gokulm.in/Build_With_Goku_EP02_Premium_v2.mp4";
 
 type Tile = {
   bg: string;
@@ -17,7 +17,6 @@ const tiles: Tile[] = [
     reel: {
       src: firstReel,
       preview: firstReel,
-      poster: "/reels/build-with-goku-1.jpg",
     },
   },
   {
